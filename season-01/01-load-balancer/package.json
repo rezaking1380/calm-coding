@@ -1,0 +1,17 @@
+{
+  "name": "load-balancer-from-scratch",
+  "version": "1.0.0",
+  "description": "Build a load balancer from scratch in TypeScript with pure Node.js — no frameworks, no dependencies. RNZONE Calm Coding · System Design Ep. 1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "server": "node server.ts",
+    "lb": "node load-balancer.ts",
+    "test-load": "node load-test.ts",
+    "verify": "node verify-all.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "MIT"
+}
