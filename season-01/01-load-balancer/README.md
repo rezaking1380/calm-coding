@@ -24,19 +24,23 @@ Built live in **RNZONE · Calm Coding — System Design, Episode 1** (silent cod
 
 ### اجرا
 
-سه ترمینال باز کنید:
+دستورها را از پوشهٔ همین قسمت اجرا کنید. هر بک‌اند در ترمینال خودش فعال می‌ماند؛ لود بالانسر و تست بار هم هرکدام ترمینال جدا دارند:
 
 ```bash
-# ترمینال ۱ — سه سرور بک‌اند
+# ترمینال ۱ — بک‌اند اول
 node server.ts 3001 server-3001
+
+# ترمینال ۲ — بک‌اند دوم
 node server.ts 3002 server-3002
+
+# ترمینال ۳ — بک‌اند سوم
 node server.ts 3003 server-3003
 
-# ترمینال ۲ — لود بالانسر
+# ترمینال ۴ — لود بالانسر
 node load-balancer.ts 4000 3001,3002,3003 round-robin
-# یا: least-connections
+# یا به‌جای round-robin: least-connections
 
-# ترمینال ۳ — تست بار
+# ترمینال ۵ — تست بار، بعد از بالا آمدن سرویس‌ها
 node load-test.ts http://127.0.0.1:4000/work 60 12
 ```
 
@@ -54,11 +58,10 @@ node load-test.ts http://127.0.0.1:4000/work 60 12
 
 ### تست خودکار
 
-کل رفتار بالا با یک دستور بررسی می‌شود:
+برای بررسی سریع، نیازی به راه‌اندازی دستی نیست. اگر سرویس‌های بالا در حال اجرا هستند، اول آن‌ها را متوقف کنید تا پورت‌ها آزاد شوند. سپس از پوشهٔ همین قسمت اجرا کنید؛ اسکریپت خودش بک‌اندها و لود بالانسر را راه می‌اندازد:
 
 ```bash
 node verify-all.mjs
-# 10 checks — scenarios A–E — expect: 10 passed, 0 failed
 ```
 
 ### قدم بعدی
@@ -81,11 +84,32 @@ Episode 1 of a from-scratch System Design series. One backend with a simulated c
 
 Requires **Node.js ≥ 22.18** (24 recommended) — the TypeScript runs natively, zero build step, zero dependencies.
 
+Run the commands from this episode's directory. Each backend stays running in its own terminal. The load balancer and load tester also get separate terminals:
+
 ```bash
-node server.ts 3001 server-3001        # ×3 on ports 3001–3003
+# Terminal 1 — first backend
+node server.ts 3001 server-3001
+
+# Terminal 2 — second backend
+node server.ts 3002 server-3002
+
+# Terminal 3 — third backend
+node server.ts 3003 server-3003
+
+# Terminal 4 — load balancer
 node load-balancer.ts 4000 3001,3002,3003 round-robin
+# Or use least-connections instead of round-robin.
+
+# Terminal 5 — load test, once the services are running
 node load-test.ts http://127.0.0.1:4000/work 60 12
-node verify-all.mjs                     # automated check of every scenario
+```
+
+### Quick verification
+
+No manual setup is needed. If the services above are running, stop them first to free their ports. From this episode's directory, run the script; it starts the backends and load balancer itself:
+
+```bash
+node verify-all.mjs
 ```
 
 ### Measured results (from the episode)
