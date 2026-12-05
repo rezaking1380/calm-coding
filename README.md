@@ -9,7 +9,7 @@ Source code for the **Calm Coding** series: system-design concepts built **from 
 | Episode | Concept | Code | Video |
 |---|---|---|---|
 | S01E01 | Load Balancer | [season-01/01-load-balancer](season-01/01-load-balancer) | YouTube — Dec 5, 2026 |
-| S01E02 | Cache | — | planned |
+| S01E02 | Cache | [season-01/02-cache](season-01/02-cache) | scheduled Dec 8, 2026 |
 
 ## How to run
 
