@@ -9,7 +9,8 @@ Source code for the **Calm Coding** series: system-design concepts built **from 
 | Episode | Concept | Code | Video |
 |---|---|---|---|
 | S01E01 | Load Balancer | [season-01/01-load-balancer](season-01/01-load-balancer) | YouTube — Dec 5, 2026 |
-| S01E02 | Cache | [season-01/02-cache](season-01/02-cache) | scheduled Dec 8, 2026 |
+| S01E02 | Cache | [season-01/02-cache](season-01/02-cache) | [YouTube](https://youtu.be/zRXILHVJVhE) |
+| S01E03 | Rate Limiter | [season-01/03-rate-limiter](season-01/03-rate-limiter) | [YouTube](https://youtu.be/JY4ves2OA4c) |
 
 ## How to run
 
