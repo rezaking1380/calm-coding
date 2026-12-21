@@ -4,7 +4,7 @@ Stateless servers built **from zero** in TypeScript with **pure Node.js** — no
 
 Built live in **RNZONE · Calm Coding — System Design, Episode 4** (silent coding, real measurements).
 
-▶️ Video: _link added after publication_
+▶️ Video: [How Stateless Servers Work (Sticky vs Shared Store vs Signed Token)](https://youtu.be/NVAoU8P31uw)
 
 ---
 
